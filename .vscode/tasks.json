@@ -1,0 +1,35 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"type": "shell",
+			"label": "Build Zephyr Project",
+			"command": "/home/matta/Code/Zephyr/.venv/bin/west",
+			"args": [
+				"build",
+				"-p",
+				"always",
+				"-b",
+				"nrf52840dk/nrf52840",
+				"--shield",
+				"adafruit_2_8_tft_touch_v2"
+			],
+			"group": {
+				"kind": "build"
+			}
+		},
+		{
+			"type": "shell",
+			"label": "Build and Flash Zephyr Project",
+			"command": "/home/matta/Code/Zephyr/.venv/bin/west",
+			"args": [
+				"flash"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"dependsOn": "Build Zephyr Project",
+		}
+	]
+}
