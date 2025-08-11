@@ -59,6 +59,8 @@ static const struct bt_data sd[] = {
     BT_DATA(BT_DATA_NAME_COMPLETE, CONFIG_BT_DEVICE_NAME, sizeof(CONFIG_BT_DEVICE_NAME) - 1),
 };
 
+lv_obj_t *ble_label;
+
 static uint8_t vnd_auth_value[VND_MAX_LEN + 1] = {'V', 'e', 'n', 'd', 'o', 'r'};
 
 /* BLE SERVICE SETUP ---------------------------------------------------------------------------- */
@@ -130,6 +132,8 @@ static ssize_t write_vnd(struct bt_conn *conn, const struct bt_gatt_attr *attr, 
     printk("%s %02X '%c'", i == 0 ? "" : ",", value[offset + i], value[offset + i]);
   }
   printk("\n");
+
+  lv_label_set_text(ble_label, &value[offset]);
 
   return len;
 }
@@ -207,6 +211,9 @@ int main(void) {
 
   count_label = lv_label_create(lv_screen_active());
   lv_obj_align(count_label, LV_ALIGN_BOTTOM_MID, 0, 0);
+
+  ble_label = lv_label_create(lv_screen_active());
+  lv_obj_align(ble_label, LV_ALIGN_TOP_MID, 0, 0);
 
   lv_timer_handler();
   display_blanking_off(display_dev);
